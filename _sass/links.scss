@@ -1,0 +1,16 @@
+@charset "utf-8";
+
+/* 본문(.post-content) 안의 링크만 링크처럼 표시.
+   목차/내비/카테고리·태그 링크는 전역 스타일을 유지한다. */
+.post-content a {
+  color: var(--link-color, #0056b3);
+  text-decoration: underline;
+}
+
+.post-content a:visited {
+  color: var(--link-color, #0056b3);
+}
+
+.post-content a:hover {
+  color: var(--link-hover, #003d80);
+}
