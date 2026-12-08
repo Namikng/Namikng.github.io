@@ -22,11 +22,32 @@
   margin: 10px 0;
 }
 
-.post-reading-time {
-  line-height: 24px;
-  margin: 5px 0;
-  color: var(--text-secondary, #888);
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 20px;
+  color: var(--text-secondary, #666);
   font-size: 0.9em;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.post-meta .post-date,
+.post-meta .post-reading-time {
+  color: inherit;
+}
+
+.post-meta .post-meta-separator {
+  color: var(--text-secondary, #999);
+}
+
+.post-updated {
+  margin: 0 0 10px;
+  color: var(--text-secondary, #777);
+  font-size: 0.85em;
 }
 
 .post-category, .post-tag {
