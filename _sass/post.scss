@@ -8,6 +8,14 @@
   display: none;
 }
 
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  line-height: 24px;
+  margin: 8px 0 16px;
+}
+
 .post-content p {
   line-height: 20px;
 }
