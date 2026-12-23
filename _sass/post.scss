@@ -65,3 +65,7 @@
 .post-category, .post-tag {
   margin: 0 5px;
 }
+
+.coffee-post .post-content p:not(:has(img)):not(:has(strong)) {
+  margin: 0 0 24px;
+}
