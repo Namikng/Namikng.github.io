@@ -59,7 +59,8 @@
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     const minRadius = dark ? 0.6 : 1.4;
     const maxRadius = dark ? 2.2 : 3.8;
-    const count = Math.max(24, Math.min(90, Math.floor(width / 16)));
+    const baseCount = Math.max(24, Math.min(90, Math.floor(width / 16)));
+    const count = document.body.classList.contains('post-page') ? Math.max(12, Math.floor(baseCount / 2)) : baseCount;
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,

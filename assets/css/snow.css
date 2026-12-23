@@ -25,6 +25,10 @@ html[data-theme="dark"] .snowfall::before {
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent 55%);
 }
 
+body.post-page .snowfall::before {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snowfall {
     display: none;

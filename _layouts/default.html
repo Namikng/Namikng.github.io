@@ -3,7 +3,7 @@
 <head>
   {% include head.html %}
 </head>
-<body{% if page.title contains '커피 기록' %} class="coffee-post"{% endif %}>
+<body{% if page.title contains '커피 기록' or page.layout == 'post' %} class="{% if page.title contains '커피 기록' %}coffee-post {% endif %}{% if page.layout == 'post' %}post-page{% endif %}"{% endif %}>
   <div class="container-wrapper">
     <header class="container-header">
       {% include header.html %}
@@ -15,8 +15,6 @@
       {% include footer.html %}
     </footer>
   </div>
-{% if page.url == '/' or page.url == '/index.html' %}
-  <script src="{{ site.baseurl }}/assets/js/snow.js"></script>
-{% endif %}
+<script src="{{ site.baseurl }}/assets/js/snow.js"></script>
 </body>
 </html>
