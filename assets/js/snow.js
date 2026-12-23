@@ -20,6 +20,32 @@
 
   const random = (min, max) => min + Math.random() * (max - min);
 
+  function createSnowflakeSprite() {
+    const size = 64;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    g.translate(size / 2, size / 2);
+    g.beginPath();
+    for (let i = 0; i < 12; i++) {
+      const radius = i % 2 === 0 ? 24 : 11;
+      const angle = (i * Math.PI) / 6 - Math.PI / 2;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      if (i === 0) g.moveTo(x, y);
+      else g.lineTo(x, y);
+    }
+    g.closePath();
+    g.fillStyle = '#9DB4C8';
+    g.fill();
+    g.strokeStyle = '#7E97AC';
+    g.lineWidth = 2;
+    g.stroke();
+    return c;
+  }
+
+  const lightSnowflake = createSnowflakeSprite();
+
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
@@ -30,11 +56,14 @@
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const minRadius = dark ? 0.6 : 1.4;
+    const maxRadius = dark ? 2.2 : 3.8;
     const count = Math.max(24, Math.min(90, Math.floor(width / 16)));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: random(0.6, 2.2),
+      radius: random(minRadius, maxRadius),
       speed: random(0.25, 0.9),
       drift: random(0.15, 0.6),
       phase: Math.random() * Math.PI * 2,
@@ -49,7 +78,6 @@
 
     ctx.clearRect(0, 0, width, height);
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const rgb = dark ? '255,255,255' : '110,130,150';
 
     for (const flake of particles) {
       flake.y += flake.speed * dt;
@@ -65,10 +93,17 @@
         flake.x = -4;
       }
 
-      ctx.beginPath();
-      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb},${flake.opacity})`;
-      ctx.fill();
+      if (dark) {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+        ctx.fill();
+      } else {
+        const size = flake.radius * 2;
+        ctx.globalAlpha = flake.opacity;
+        ctx.drawImage(lightSnowflake, flake.x - size / 2, flake.y - size / 2, size, size);
+        ctx.globalAlpha = 1;
+      }
     }
 
     frame = requestAnimationFrame(draw);
