@@ -1,0 +1,36 @@
+.snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.snowfall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(190, 215, 235, 0.12), transparent 55%);
+  pointer-events: none;
+}
+
+.snowfall canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-theme="dark"] .snowfall::before {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent 55%);
+}
+
+body.post-page .snowfall::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}

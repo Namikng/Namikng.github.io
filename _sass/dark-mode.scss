@@ -25,8 +25,8 @@
   --code-bg: #0f3460;
   --link-color: #4da8da;
   --link-hover: #7ec8e3;
-  --header-bg: #16213e;
-  --footer-bg: #16213e;
+  --header-bg: var(--bg-primary);
+  --footer-bg: var(--bg-secondary);
   --shadow: rgba(0, 0, 0, 0.3);
   --highlight-bg: #0f3460;
 }
